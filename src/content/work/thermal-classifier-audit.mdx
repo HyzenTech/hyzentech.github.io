@@ -1,0 +1,121 @@
+---
+title: 'Auditing my own published classifier'
+summary: 'A PyTorch rebuild and audit of my IEEE CENIM 2024 thermal study: what inflated the 2024 score, and what remains once the shortcuts are reduced.'
+date: 2026-12-14
+year: 2026
+status: 'Completed rebuild and audit'
+role: 'Rebuild and audit; first author of the 2024 study'
+stack: [Python, PyTorch, ResNet50, XGBoost, scikit-learn, pytest]
+domains: [Research, Computer Vision, Applied AI]
+tags: [Thermal imaging, Data audit, Reproducibility, IEEE CENIM 2024]
+featured: false
+github: https://github.com/HyzenTech/thermal-breast-cls
+paper: https://ieeexplore.ieee.org/document/10882662
+writing: thermal-classifier-audit
+---
+
+import Technical from '../../components/Technical.astro';
+
+## What is this?
+
+In 2024 I published a study at IEEE CENIM that classified breast thermal images from the DMR dataset into Normal, Benign and Malignant. ResNet50 and VGG16 extracted features, and XGBoost classified them. The paper reported 85.63% validation accuracy and no test accuracy.
+
+Two years later I went back to that study with three questions. Can I reproduce it? What in the data could have produced that score? And what remains once those problems are fixed?
+
+This is an experimental study, not a clinically validated diagnostic tool.
+
+## The short answer
+
+The 2024 score was inflated by shortcuts in the data, and two of its three classes were labels I had made myself. With the shortcuts reduced and only the dataset's own labels (Healthy vs Sick), the 2024 method reaches **84.4% test accuracy (macro-F1 0.79)** on patients it has never seen. That number is more honest but still uncertain: the test set holds only 18 patients.
+
+## My role
+
+I rebuilt and audited the study in PyTorch on a single 6 GB GPU. I was also the first author of the 2024 study, so most of the problems I found were my own decisions. That made this the most useful kind of review to do.
+
+## Reproducing the 2024 result
+
+My rebuild of the 2024 method on the original folders reaches **73.4% test accuracy**, close to the 72.13% test accuracy in my thesis. So the method reproduces. The 85.63% figure was a validation score, and validation turned out to overstate the result every time I measured it.
+
+| Result                        | Task      | Validation   | Test         |
+| ----------------------------- | --------- | ------------ | ------------ |
+| CENIM 2024 paper              | 3 classes | 85.63%       | not reported |
+| 2024 notebook, saved run      | 3 classes | 86.2%        | 61.2%        |
+| 2024 thesis                   | 3 classes | not reported | 72.13%       |
+| My rebuild of the 2024 method | 3 classes | 83.8 ± 6.7%  | 73.4 ± 11.7% |
+
+<Technical title="About the 85.63% and 73.17% figures">
+  The paper's body reports 85.63% validation accuracy, and its abstract reports
+  73.17%. Rebuild figures are mean ± standard deviation over three seeds, from
+  the run log in the repository.
+</Technical>
+
+## What I found in the data
+
+Rebuilding the study, I found five problems.
+
+1. **Benign and Malignant are proxy labels.** DMR labels patients only Healthy or Sick and gives no biopsy results. In 2024 I split the Sick patients into Benign and Malignant myself, mainly from the left-right breast temperature difference plus medical history, without a medical expert. No written threshold exists, and the best rule I can rebuild from the records matches my old labels for only about 82% of patients.
+2. **The colour palette gave the answer away.** 572 of 614 Healthy images use the "jet" colour map and no Sick image does, so colour alone separates Healthy from Sick. Image size was a second, smaller clue.
+3. **The original split leaked.** One patient sat in both training and validation, 34 groups of files were exact duplicates, and the test set had only 10 patients.
+4. **Recording period was a second shortcut.** In this subset, Healthy patients are mostly numbered 1–50 and Sick patients 138–389, and DMR's recording setup changed over time. A model learned part of that: it called later Healthy patients Sick far more often (3 of 5) than early ones (3 of 33).
+5. **Validation overstated the result every time.** 2024: 86% validation, 61–72% test. My rebuild: 84% vs 73%.
+
+<Technical title="How the recording-period check works">
+  The data has no recording dates, so patient number stands in for recording
+  order. The difference between later and earlier Healthy patients gives a
+  one-sided Fisher p = 0.021. This is a proxy, not proof of the cause.
+</Technical>
+
+## How I fixed it
+
+- **I redrew every image from raw temperatures.** DMR provides each thermal image as a 640 × 480 grid of °C values. I redrew all images on one fixed 19–35 °C grey scale, so the palette and image size can no longer give the class away.
+- **I used DMR's own labels.** The main task is Healthy vs Sick. Benign vs Malignant stays only as a clearly labelled side experiment.
+- **I split by patient.** Every patient's images sit in exactly one of training, validation or test, and automatic checks fail if that is ever broken.
+- **I reduced the recording-period shortcut.** One split adds 55 Healthy patients recorded in the same period as the Sick ones, from a public copy of DMR's temperature grids. The final split (v4) keeps only patients numbered 150–300, where both classes were recorded.
+- **I compared models on the same split:** the 2024 method (frozen ResNet50 features with XGBoost), a fine-tuned ResNet50, and a simple floor of 8 temperature statistics with logistic regression.
+
+<Technical title="Evaluation protocol">
+  Seeds 0, 1 and 2. The test set is scored once per run. Macro-F1 is the main
+  metric, with patient-level 95% bootstrap intervals, and validation is always
+  shown next to test. Every run is logged, and pytest checks the splits,
+  leakage, rendering and metrics.
+</Technical>
+
+## Results
+
+Healthy vs Sick on split v4. The test set holds 12 Healthy and 6 Sick patients.
+
+| Model                                   | Test accuracy | Test macro-F1 | Sensitivity (Sick) | Specificity |
+| --------------------------------------- | ------------- | ------------- | ------------------ | ----------- |
+| 2024 method (frozen ResNet50 + XGBoost) | 84.4 ± 2.3%   | 0.79 ± 0.04   | 0.54               | 0.99        |
+| ResNet50, fine-tuned                    | 75.9 ± 2.5%   | 0.73 ± 0.03   | 0.62               | 0.83        |
+| Floor: 8 temperature statistics         | 62.7%         | 0.61          | 0.66               | 0.61        |
+
+- **The two CNN models are not clearly different.** Their patient-level intervals overlap almost entirely. With 18 test patients, one patient more or less moves the score a lot.
+- **The 2024 method is cautious in the wrong direction.** It almost never calls a Healthy patient Sick, but it misses about half of the Sick images. Screening needs the opposite trade-off.
+- **Both CNN models beat the temperature floor**, so they use more than overall body temperature.
+
+The original three-class question on the same clean pipeline drops to **60.8% test accuracy** (macro-F1 0.50). The models recognise Healthy reasonably well but not Benign vs Malignant. The left-right temperature difference alone, which my labelling rule was based on, separates the same test patients better. The models were learning my labelling rule, not finding disease.
+
+## Limitations
+
+- Benign and Malignant are proxy labels, not diagnoses.
+- Test sets are small (18 patients in v4), so intervals are wide.
+- The recording-period shortcut is reduced, not removed, and patient number only stands in for recording date.
+- All data come from one source, with one hospital and one camera setup. There is no external test set.
+- None of this establishes clinical sensitivity or a screening tool.
+
+## What I learned
+
+A validation score is only as good as the split and the labels behind it. Checking the data found more than tuning the model would have.
+
+A shortcut can hide in how and when data was collected, not only in the images themselves. Reporting test results, seeds and intervals next to validation is part of the result, not an extra.
+
+## What's next
+
+I am closing this project here, because more patient data is hard to get. If I come back to it, the next steps are to choose the decision threshold on validation to trade some specificity for sensitivity, crop to the breast region so the recording setup cannot help the model, and test on thermal images from another source.
+
+## Code and publication
+
+[Repository: thermal-breast-cls](https://github.com/HyzenTech/thermal-breast-cls). It contains the code, configs, tests, run log and reports, but no images, temperature files or patient records.
+
+[Original IEEE CENIM 2024 publication](https://ieeexplore.ieee.org/document/10882662) and the [2024 project page](/work/breast-thermal-classification/).

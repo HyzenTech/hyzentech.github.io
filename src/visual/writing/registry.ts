@@ -3,6 +3,11 @@ import configs from '../../data/writing/stories.json';
 import { renderThermal, thermalState, thermalOpening } from './thermal';
 import { renderTracking, trackingState, trackingOpening } from './tracking';
 import { renderBadi, badiState, badiOpening } from './badi';
+import {
+  renderThermalAudit,
+  thermalAuditState,
+  thermalAuditOpening,
+} from './thermal-audit';
 import { scenes as recruitmentChapters } from '../../data/scrolly/recruitment-story';
 import type { StoryDefinition } from './types';
 export const storyRegistry: Record<string, StoryDefinition> = {
@@ -26,6 +31,13 @@ export const storyRegistry: Record<string, StoryDefinition> = {
     render: renderBadi,
     state: badiState,
     opening: badiOpening,
+  },
+  'thermal-classifier-audit': {
+    ...configs['thermal-classifier-audit'],
+    id: 'thermal-classifier-audit',
+    render: renderThermalAudit,
+    state: thermalAuditState,
+    opening: thermalAuditOpening,
   },
 };
 export function storyFor(id: string) {

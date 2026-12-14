@@ -230,5 +230,90 @@
       }
     ],
     "preview": "records"
+  },
+  "thermal-classifier-audit": {
+    "theme": "thermal",
+    "preview": "period",
+    "hero": {
+      "eyebrow": "Research / Audit 2026",
+      "title": "I checked my own result.",
+      "accent": "The data had shortcuts.",
+      "premise": "What was really behind the 85.63% I published in 2024, and what is left once the shortcuts are gone?",
+      "note": "Each dot is one patient from the 2024 subset. Dots are placed from the audit's counts; no patient images or patient numbers are shown.",
+      "metrics": [
+        {
+          "value": "5",
+          "label": "problems found in my own data"
+        },
+        {
+          "value": "84.4%",
+          "label": "corrected test accuracy, Healthy vs Sick"
+        },
+        {
+          "value": "18",
+          "label": "test patients, so still uncertain"
+        }
+      ]
+    },
+    "ending": {
+      "title": "Check the data before the model.",
+      "text": "The rebuild taught me more by auditing the split and the labels than any model change would have. The corrected result is smaller in scope and still uncertain, but every number now has a test set, three seeds and an interval behind it."
+    },
+    "scenes": [
+      {
+        "id": "claim",
+        "label": "The claim",
+        "title": "A number I published.",
+        "caption": "The 2024 paper reported 85.63% validation accuracy on three classes and no test accuracy. Dots are the 95 patients in that subset, grouped by class.",
+        "wide": false
+      },
+      {
+        "id": "rebuild",
+        "label": "Reproduce",
+        "title": "Validation was always higher.",
+        "caption": "Validation and test accuracy from the 2024 notebook, the thesis and my rebuild. Test is lower every time.",
+        "wide": false
+      },
+      {
+        "id": "labels",
+        "label": "Labels",
+        "title": "Two of the three classes were mine.",
+        "caption": "DMR labels patients Healthy or Sick. The Benign and Malignant split was my own proxy, not a biopsy result.",
+        "wide": false
+      },
+      {
+        "id": "palette",
+        "label": "Palette",
+        "title": "The colours gave the answer away.",
+        "caption": "Patients whose images use the jet colour map are drawn in colour. Every one of them is Healthy.",
+        "wide": false
+      },
+      {
+        "id": "split",
+        "label": "Split",
+        "title": "The split leaked.",
+        "caption": "Patients in the original training, validation and test folders. One patient sits in two folders, and the test set holds only 10 patients.",
+        "wide": false
+      },
+      {
+        "id": "period",
+        "label": "Recording period",
+        "title": "When a patient was recorded mattered.",
+        "caption": "Patients placed by patient-number band, a stand-in for recording order. Healthy above the line, Sick below.",
+        "wide": true
+      },
+      {
+        "id": "fix",
+        "label": "The fix",
+        "title": "One grey scale, DMR's labels, split by patient.",
+        "caption": "The final split keeps only patients numbered 150–300, where both classes were recorded. It also adds Healthy patients from DMR-IR that are not drawn here."
+      },
+      {
+        "id": "result",
+        "label": "Corrected result",
+        "title": "A smaller, more honest number.",
+        "caption": "Test accuracy and macro-F1 on split v4, mean over three seeds. The test set holds 12 Healthy and 6 Sick patients."
+      }
+    ]
   }
 }

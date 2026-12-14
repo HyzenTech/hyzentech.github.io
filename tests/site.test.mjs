@@ -9,6 +9,7 @@ test('Every Writing article has canonical chapters and a complete readable visua
     ['breast-thermal-classification', 8, 121],
     ['football-tracking-compactness', 6, 10],
     ['badi-analytics', 6, 36],
+    ['thermal-classifier-audit', 8, 95],
   ]) {
     const body = await html('writing/' + slug + '/');
     const ids = [...body.matchAll(/data-writing-step="([^"]+)"/g)].map(
