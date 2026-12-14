@@ -10,14 +10,7 @@
     ]
   },
   "note": "One record per BC3 patient (95), with no patient number. Class, original split, patient-number band and palette come from docs/data_audit.md and results/period_check.md. Positions in the visual are layout only.",
-  "bands": [
-    "1–50",
-    "51–150",
-    "151–190",
-    "191–250",
-    "251–300",
-    "301–430"
-  ],
+  "bands": ["1–50", "51–150", "151–190", "191–250", "251–300", "301–430"],
   "patients": [
     {
       "cls": "Healthy",
