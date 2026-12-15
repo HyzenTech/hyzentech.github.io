@@ -3,10 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import WorkRow from '../../components/WorkRow.astro';
 import Filters from '../../components/Filters.astro';
+// Most recently published first.
 const work = (await getCollection('work')).sort(
-  (a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) ||
-    b.data.year - a.data.year,
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 ---
 

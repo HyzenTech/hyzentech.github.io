@@ -7,8 +7,58 @@ import WritingRow from '../components/WritingRow.astro';
 import { getCollection } from 'astro:content';
 import { publishedWriting } from '../lib/content';
 const work = await getCollection('work');
-const recruitment = work.find((e) => e.id === 'football-recruitment-engine')!;
-const thermal = work.find((e) => e.id === 'breast-thermal-classification')!;
+const entry = (id: string) => work.find((e) => e.id === id)!;
+// Selected work: hand-written cards, shown newest project first (by each entry's date).
+const selected = [
+  {
+    entry: entry('pass-shoot-carry'),
+    eyebrow: 'New · Football analytics research',
+    summary:
+      'Was passing, carrying or shooting the right call, given where everyone stood? Offline reinforcement learning on 229,151 real decisions puts a value in expected goals on each option, and stays silent when it has not seen enough similar moments.',
+    linkLabel: 'Explore the project',
+    id: 'pass-shoot-carry',
+    image: {
+      src: '/previews/pass-shoot-carry.svg',
+      alt: 'A real Euro 2024 moment on a half pitch, with the model value of passing, shooting and carrying',
+      width: 380,
+      height: 480,
+    },
+    caption: 'One real moment, three options, one value each →',
+    ariaLabel: 'Open the pass, shoot or carry case study',
+  },
+  {
+    entry: entry('football-recruitment-engine'),
+    eyebrow: 'Flagship · Football analytics',
+    summary:
+      'Who looks similar? Who meets the recruitment brief? A reproducible system makes the difference visible, from player profiles to explainable rankings.',
+    linkLabel: 'Explore the engine',
+    id: 'recruitment',
+    image: {
+      src: entry('football-recruitment-engine').data.cover!,
+      alt: 'Actual recruitment interface in its empty query state',
+      width: 637,
+      height: 715,
+    },
+    caption: 'Player profiles, similarity, and explainable ranking →',
+    ariaLabel: 'Open the football recruitment case study',
+  },
+  {
+    entry: entry('breast-thermal-classification'),
+    eyebrow: 'Research · IEEE CENIM 2024',
+    summary:
+      'A three-class DMR study exploring CNN representations and XGBoost classification for Healthy, Benign, and Malignant thermal images.',
+    linkLabel: 'Read the research',
+    id: 'research',
+    image: {
+      src: '/images/blog-cnn-xgboost.webp',
+      alt: 'CNN feature extraction followed by XGBoost classification',
+      width: 800,
+      height: 800,
+    },
+    caption: 'Representations → classification. Read the method and results →',
+    ariaLabel: 'Open the thermal research case study',
+  },
+].sort((a, b) => b.entry.data.date.getTime() - a.entry.data.date.getTime());
 const writing = await publishedWriting();
 const signals = [
   'ML Systems',
@@ -79,54 +129,31 @@ const signals = [
           and limits stay together.
         </p>
       </div>
-      <FeatureSection
-        eyebrow="Flagship · Football analytics"
-        title={recruitment.data.title}
-        summary="Who looks similar? Who meets the recruitment brief? A reproducible system makes the difference visible, from player profiles to explainable rankings."
-        href={'/work/' + recruitment.id + '/'}
-        linkLabel="Explore the engine"
-        id="recruitment"
-      >
-        <a
-          class="work-preview"
-          href={'/work/' + recruitment.id + '/'}
-          aria-label="Open the football recruitment case study"
+      {selected.map((card) => (
+        <FeatureSection
+          eyebrow={card.eyebrow}
+          title={card.entry.data.title}
+          summary={card.summary}
+          href={'/work/' + card.entry.id + '/'}
+          linkLabel={card.linkLabel}
+          id={card.id}
         >
-          <img
-            src={recruitment.data.cover}
-            alt="Actual recruitment interface in its empty query state"
-            width="637"
-            height="715"
-            loading="lazy"
-          />
-          <span>Player profiles, similarity, and explainable ranking →</span>
-        </a>
-      </FeatureSection>
-      <FeatureSection
-        eyebrow="Research · IEEE CENIM 2024"
-        title={thermal.data.title}
-        summary="A three-class DMR study exploring CNN representations and XGBoost classification for Healthy, Benign, and Malignant thermal images."
-        href={'/work/' + thermal.id + '/'}
-        linkLabel="Read the research"
-        id="research"
-      >
-        <a
-          class="work-preview"
-          href={'/work/' + thermal.id + '/'}
-          aria-label="Open the thermal research case study"
-        >
-          <img
-            src="/images/blog-cnn-xgboost.webp"
-            alt="CNN feature extraction followed by XGBoost classification"
-            width="800"
-            height="800"
-            loading="lazy"
-          />
-          <span>
-            Representations → classification. Read the method and results →
-          </span>
-        </a>
-      </FeatureSection>
+          <a
+            class="work-preview"
+            href={'/work/' + card.entry.id + '/'}
+            aria-label={card.ariaLabel}
+          >
+            <img
+              src={card.image.src}
+              alt={card.image.alt}
+              width={card.image.width}
+              height={card.image.height}
+              loading="lazy"
+            />
+            <span>{card.caption}</span>
+          </a>
+        </FeatureSection>
+      ))}
     </div>
     <FocusExplorer />
     <section id="writing" class="container">
