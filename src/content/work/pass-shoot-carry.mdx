@@ -1,0 +1,119 @@
+---
+title: 'Pass, shoot or carry?'
+summary: 'Offline reinforcement learning and off-policy evaluation on 229,151 real on-ball decisions from StatsBomb 360 data, with a support rule, a once-opened test set and a blind hand review.'
+date: 2026-12-15
+year: 2026
+status: 'Completed'
+role: 'Independent research project: data pipeline, models, evaluation and demo'
+stack: [Python, PyTorch, XGBoost, DuckDB, pandas, pytest]
+domains: [Research, Football Analytics, Data]
+tags: [Offline RL, Off-policy evaluation, StatsBomb 360, Reproducibility]
+featured: false
+github: https://github.com/HyzenTech/pass-shoot-carry
+demo: https://hyzentech.github.io/demos/pass-shoot-carry/
+writing: pass-shoot-carry
+---
+
+import Technical from '../../components/Technical.astro';
+
+## What is this?
+
+When a player has the ball in the final third, was passing, carrying or shooting the right call, given where everyone stood? This project answers in expected goals, using offline reinforcement learning on logged matches: "a shot from here was worth 0.064 xG to the possession, the pass that was played 0.037".
+
+It answers only where the data has enough similar moments with that option, and it judges the choice, not the outcome.
+
+[Try the blind-review demo](/demos/pass-shoot-carry/): pick a match, make three calls from the frame alone, then see what the player did and what the model prefers.
+
+## My role
+
+I built it alone: a shared DuckDB database of StatsBomb open data with data checks, the moment and reward definitions, the baselines, three offline RL methods, the evaluation, a hand review and the demo.
+
+## The data
+
+StatsBomb open data for Euro 2020, the 2022 World Cup, Euro 2024 and the 2023/24 Bundesliga season: 200 matches with events and 360 freeze frames. A freeze frame records where every player in the broadcast camera's view stood at each event.
+
+The [football-db](https://github.com/HyzenTech/football-db) repository downloads the files politely, loads them into DuckDB and runs hard checks before anything is modelled: for example, row counts match the files, every 360 frame has its event, and the player on the ball stands within 3 yards of the event location in at least 90% of frames (94.2% do).
+
+## The problem as a decision process
+
+- **Episode:** one possession.
+- **Step:** one on-ball action by the team in possession: pass, carry or shoot. Carries under 5 yards are merged into the same player's next action, because StatsBomb logs them between receiving and passing.
+- **State:** the ball's position, distance and angle to goal, minute, score and pressure, plus features from the 360 frame: passing-lane blockers, opponents within 5 and 10 yards, free teammates, the keeper's position. Counts use visible players only.
+- **Reward:** the expected goals (StatsBomb xG) of the possession's shot at its last step, otherwise zero. A goal reward and a discount of 0.95 are checks.
+
+That gives **229,151 rated moments**. Matches, not moments, are split 70/15/15 into train, validation and test (138, 31 and 31 matches), so no match appears in two splits.
+
+## Methods
+
+Baselines first: a constant, a zone average, my own shot model, an XGBoost pass-success model, and per-action XGBoost Monte Carlo Q (BL3).
+
+Then three offline RL methods:
+
+- **Tabular Q** over 192 state cells (pitch zone, pressure, lane blockers), written by hand.
+- **Fitted Q evaluation (FQE)**, which values the players' own policy.
+- **Implicit Q-learning (IQL)** with expectile 0.7, which estimates the best option the data supports.
+
+Every method first had to pass a three-state toy problem with exact answers. That test caught a real bias: taking the minimum of two Q networks compounds over about nine undiscounted steps, so IQL averages them.
+
+<Technical title="The support rule">
+  An alternative is judged only when at least 5 of the 50 most similar training
+  moments took it. Similarity uses on-pitch state features only. In the final
+  third a pass can be judged in 97.6% of moments, a carry in 64.2% and a shot in
+  19.1%. A decision is "sound" when no judged option is worth at least 0.01 xG
+  more.
+</Technical>
+
+## Results (test set, opened once)
+
+All tuning used validation matches. The test set, 35,435 moments from 31 matches, was opened once. Errors are the mean squared error of each model's value for the action taken against the xG return that followed, mean of seeds 0, 1 and 2, with 95% intervals from resampling matches.
+
+| Model                   | Test MSE | vs XGBoost (BL3) [95%]           |
+| ----------------------- | -------- | -------------------------------- |
+| Constant (train mean)   | 0.004314 | +0.000492 [+0.000391, +0.000598] |
+| Zone average            | 0.004033 | +0.000211 [+0.000150, +0.000273] |
+| XGBoost Monte Carlo     | 0.003822 |                                  |
+| **FQE**                 | 0.003829 | +0.000007 [−0.000020, +0.000035] |
+| IQL (by design, higher) | 0.003982 | +0.000160 [+0.000092, +0.000235] |
+
+- **FQE ties a strong supervised baseline** on held-out matches. The RL machinery adds value through what it can say about alternatives, not through lower error.
+- **The 360 frame helps.** Removing the frame features makes BL3, FQE and IQL all worse on test.
+- **Most decisions are sound.** IQL finds a clearly better judged option in 2.2% of moments (7.2% in the final third). It leans against shooting: it would pass instead in 23% of final-third shots (XGBoost 13%, FQE 16%).
+- **Support is the bottleneck.** A shot can be judged in only 4.7% of all moments, because players mostly shoot where shooting is normal.
+
+## Blind hand review
+
+I judged 50 final-third test moments from the frame alone, before seeing the model's view or the player's choice.
+
+| Agreement                      | Share | 95% interval |
+| ------------------------------ | ----- | ------------ |
+| Me and IQL                     | 52%   | 39–65%       |
+| Me and the player              | 42%   | 29–56%       |
+| Shoot or not: me and IQL       | 72%   | 58–83%       |
+| Shoot or not: shot model alone | 70%   | 56–81%       |
+| Shoot or not: me and player    | 64%   | 50–76%       |
+
+With 50 moments the intervals overlap: a hint, not a finding.
+
+## Limitations
+
+- 360 frames show only the camera view, about 30% of the pitch, and one frozen frame per event, so movement is invisible.
+- Players mostly choose well, so alternatives are thin in the data. The support rule shows this rather than hiding it.
+- The reward inherits StatsBomb's xG model.
+- About 200 matches. A team-level check (Spearman −0.13 [−0.42, +0.20] over 37 teams) found nothing at this scale.
+- The hand review is one person on 50 moments.
+
+## What I learned
+
+Matching a baseline on error is not the interesting result. The interesting part is what a value model says about options players did not take, and that is only trustworthy where the data has tried them. Building the rule that makes the model stay silent was worth more than any change to the networks.
+
+## Try it
+
+[The blind-review demo](/demos/pass-shoot-carry/) has 5 held-out matches with 3 moments each: you are the player on the ball, you choose, then you see what the player did and what the model prefers, with its value for each option.
+
+## Code and data
+
+[Repository: pass-shoot-carry](https://github.com/HyzenTech/pass-shoot-carry): code, configs, tests, run log, results and figures. It also includes a command that grades every decision in one match.
+
+[Repository: football-db](https://github.com/HyzenTech/football-db): the shared StatsBomb database with its data checks.
+
+Data: [StatsBomb open data](https://github.com/statsbomb/open-data). No raw data, per-moment tables or model weights are published.

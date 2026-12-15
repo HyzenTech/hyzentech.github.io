@@ -315,5 +315,79 @@
         "caption": "Test accuracy and macro-F1 on split v4, mean over three seeds. The test set holds 12 Healthy and 6 Sick patients."
       }
     ]
+  },
+  "pass-shoot-carry": {
+    "theme": "football",
+    "preview": "options",
+    "hero": {
+      "eyebrow": "Football Analytics / Offline RL 2026",
+      "title": "Pass, shoot or carry?",
+      "accent": "Judging real decisions.",
+      "premise": "A player has the ball near goal. Can a model trained only on past matches say which option was worth more, and know when it cannot?",
+      "note": "Positions come from one StatsBomb 360 freeze frame of a held-out Euro 2024 match. Only players in the camera's view are known.",
+      "metrics": [
+        {
+          "value": "229,151",
+          "label": "real on-ball moments to learn from"
+        },
+        {
+          "value": "1",
+          "label": "time the test set was opened"
+        },
+        {
+          "value": "52%",
+          "label": "of my blind calls matched the model"
+        }
+      ]
+    },
+    "ending": {
+      "title": "Know when not to judge.",
+      "text": "Offline RL could value pass, carry and shoot from logged matches alone, and it matched a strong supervised baseline on held-out games. The most useful part was the rule that keeps it silent where the data never tried an option. Now try it yourself: three real moments, your call, then the player's and the model's."
+    },
+    "scenes": [
+      {
+        "id": "moment",
+        "label": "The moment",
+        "title": "You have the ball.",
+        "caption": "One frozen frame from a held-out Euro 2024 match, minute 65. Yellow: the player on the ball. Blue: teammates. Red: opponents. The shaded area was in the camera's view."
+      },
+      {
+        "id": "options",
+        "label": "Options",
+        "title": "Three options, one number each.",
+        "caption": "The model's value of each option, in expected goals for the rest of the possession. The player passed; the model prefers the shot by 0.028 xG."
+      },
+      {
+        "id": "learn",
+        "label": "Learning",
+        "title": "Learning from matches already played.",
+        "caption": "Each possession is an episode, each on-ball action a step, and the reward is the xG of the possession's shot. No policy is ever run on a pitch."
+      },
+      {
+        "id": "support",
+        "label": "Support",
+        "title": "Only judge what the data has tried.",
+        "caption": "Share of final-third test moments where each option can be judged: at least 5 of the 50 most similar training moments took it."
+      },
+      {
+        "id": "test",
+        "label": "Test",
+        "title": "Opened once.",
+        "wide": true,
+        "caption": "Error of each model's value for the action taken, on 35,435 moments from 31 held-out matches (MSE × 1000, lower is better, mean of three seeds)."
+      },
+      {
+        "id": "review",
+        "label": "Blind review",
+        "title": "I took the test myself.",
+        "caption": "50 final-third test moments, judged from the frame alone before seeing the model or the player. Share of my calls that matched."
+      },
+      {
+        "id": "verdict",
+        "label": "Verdict",
+        "title": "Mostly sound, careful about shooting.",
+        "caption": "How often the model finds a judged option worth at least 0.01 xG more than what the player did."
+      }
+    ]
   }
 }

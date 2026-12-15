@@ -1,0 +1,142 @@
+---
+title: 'Pass, shoot or carry?'
+summary: 'I trained offline reinforcement learning on real football decisions, then checked when it can judge a pass, a carry or a shot, and when it should stay silent.'
+date: 2026-12-15
+category: 'Football Analytics'
+tags: [Offline RL, Off-policy evaluation, StatsBomb 360, Python]
+featured: false
+draft: false
+work: pass-shoot-carry
+status: Published
+authors: [Muhammad Hafiz]
+cover: /previews/pass-shoot-carry.svg
+story:
+  type: scrolly
+  id: pass-shoot-carry
+  estimatedReadTime: 6
+  chapters:
+    - moment
+    - options
+    - learn
+    - support
+    - test
+    - review
+    - verdict
+sources:
+  - label: Project repository / pass-shoot-carry
+    url: https://github.com/HyzenTech/pass-shoot-carry
+  - label: Final results / results/final.md
+    url: https://github.com/HyzenTech/pass-shoot-carry/blob/main/results/final.md
+  - label: Test run, opened once / results/test.md
+    url: https://github.com/HyzenTech/pass-shoot-carry/blob/main/results/test.md
+  - label: Database and data checks / football-db
+    url: https://github.com/HyzenTech/football-db
+  - label: Data / StatsBomb open data
+    url: https://github.com/statsbomb/open-data
+  - label: Try it / the blind-review demo
+    url: /demos/pass-shoot-carry/
+project:
+  repository: https://github.com/HyzenTech/pass-shoot-carry
+  demo: https://hyzentech.github.io/demos/pass-shoot-carry/
+---
+
+import Step from '../../components/writing/ArticleStep.astro';
+import Technical from '../../components/writing/TechnicalDetail.astro';
+
+<Step story="pass-shoot-carry" id="moment">
+
+A player has the ball just outside the box. Teammates are making runs, defenders are closing in. In a second the choice is made: **pass, shoot or carry**.
+
+Football analysts argue about moments like this all the time. I wanted to know whether a model trained only on matches already played could put a number on each option, and whether it could tell when it has no right to judge.
+
+<Technical title="What the picture shows">
+
+This is one StatsBomb 360 freeze frame from a held-out Euro 2024 match, minute 65. A 360 frame records where every player in the broadcast camera's view stood at the moment of the event. Players outside that view are unknown, so the picture is incomplete by design.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="options">
+
+The model gives each option a value in **expected goals**: how likely the possession is to end in a goal if the player passes, carries or shoots from here.
+
+Here the player passed (0.037). The model rates a shot higher (**0.064**), a gap of 0.028 expected goals. It is judging the choice, not what happened next.
+
+<Technical title="Why the carry has no arrow">
+
+The pass arrow is the real pass from the event data, and the wedge is a shot toward the goal. A carry could go in many directions and the data does not say which one the player would have chosen, so it appears only as a value. The numbers are from implicit Q-learning (IQL), averaged over three training seeds.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="learn">
+
+The model never plays a match. It learns from **229,151 on-ball moments** in 200 matches: Euro 2020, the 2022 World Cup, Euro 2024 and a Bundesliga season of StatsBomb open data.
+
+Each possession is treated as a short game. The state is what the player could see. The action is pass, carry or shoot. The reward is the expected goals of the shot the possession ended with, or zero.
+
+<Technical title="Offline RL in one paragraph">
+
+This is offline reinforcement learning: learning action values from logged data without ever running a policy. Fitted Q evaluation (FQE) values what players actually do. IQL with expectile 0.7 estimates the best option the data supports. Both first had to pass a three-state toy problem with exact answers, which caught a real bias: taking the minimum of two Q networks compounds over about nine undiscounted steps, so the networks are averaged.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="support">
+
+A model will happily give a number for an option nobody in its data ever tried. That number is a guess.
+
+So the model only judges an option when **at least 5 of the 50 most similar training moments** took it. In the final third it can judge a pass almost always, a carry about two times in three, and a shot only **one time in five**.
+
+<Technical title="Why shots are hard to judge">
+
+Players mostly shoot where shooting is normal. In most moments nobody similar ever shot, so the model stays silent about shooting. The support rule makes that visible instead of hiding it behind a confident number.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="test">
+
+All tuning happened on validation matches. The test set, **31 matches the model had never seen**, was opened exactly once at the end.
+
+FQE matched a strong supervised baseline (XGBoost Monte Carlo) almost exactly, and both beat simple averages. The 360 frame helped every model.
+
+<Technical title="What the error measures">
+
+Each bar is the mean squared error between a model's value of the action the player took and the expected-goals return that followed, on 35,435 test moments, mean of three seeds. Intervals come from resampling whole matches. IQL sits higher on purpose: it estimates the best supported option, not what players usually do. Removing the frame features made BL3, FQE and IQL all worse on test.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="review">
+
+Numbers on a test set are not the whole story, so I took the test myself. I looked at 50 final-third moments from the frame alone and wrote down my choice before seeing the model or the player.
+
+I agreed with the model on **52%** of them and with the players on **42%**.
+
+<Technical title="Reading the review honestly">
+
+With 50 moments the 95% intervals overlap, so this is a hint, not a finding. On the simpler question of shoot or not, I matched the model 72% of the time, a plain shot-quality model alone 70%, and the players 64%.
+
+</Technical>
+
+</Step>
+
+<Step story="pass-shoot-carry" id="verdict">
+
+Most decisions are sound. The model finds a clearly better option, worth at least 0.01 expected goals more, in only **2.2% of moments**, and 7.2% in the final third.
+
+Where it disagrees, it leans against shooting: it would pass instead in **23% of final-third shots**.
+
+<Technical title="Limits">
+
+The camera view covers about 30% of the pitch and the frame is frozen, so movement is invisible. The reward inherits StatsBomb's expected-goals model. About 200 matches is small, and a team-level check found nothing at this scale (Spearman −0.13 over 37 teams). The full method and every number are in the [project page](/work/pass-shoot-carry/) and the [repository](https://github.com/HyzenTech/pass-shoot-carry).
+
+</Technical>
+
+</Step>

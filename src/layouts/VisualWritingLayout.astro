@@ -10,10 +10,11 @@ interface Props {
   summary: string;
   story: string;
   work?: string;
+  demo?: string;
   related?: { title: string; url: string }[];
   sources: { label: string; url: string }[];
 }
-const { title, summary, story, work, related, sources } = Astro.props;
+const { title, summary, story, work, demo, related, sources } = Astro.props;
 const definition = storyFor(story);
 const client = {
   chapters: definition.scenes,
@@ -47,6 +48,7 @@ const client = {
     slot="ending"
     story={definition}
     work={work}
+    demo={demo}
     related={related}
     sources={sources}
   />

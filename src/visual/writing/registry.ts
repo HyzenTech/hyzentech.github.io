@@ -8,6 +8,11 @@ import {
   thermalAuditState,
   thermalAuditOpening,
 } from './thermal-audit';
+import {
+  renderPassShootCarry,
+  passShootCarryState,
+  passShootCarryOpening,
+} from './pass-shoot-carry';
 import { scenes as recruitmentChapters } from '../../data/scrolly/recruitment-story';
 import type { StoryDefinition } from './types';
 export const storyRegistry: Record<string, StoryDefinition> = {
@@ -38,6 +43,13 @@ export const storyRegistry: Record<string, StoryDefinition> = {
     render: renderThermalAudit,
     state: thermalAuditState,
     opening: thermalAuditOpening,
+  },
+  'pass-shoot-carry': {
+    ...configs['pass-shoot-carry'],
+    id: 'pass-shoot-carry',
+    render: renderPassShootCarry,
+    state: passShootCarryState,
+    opening: passShootCarryOpening,
   },
 };
 export function storyFor(id: string) {

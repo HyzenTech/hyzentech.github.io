@@ -4,10 +4,11 @@ import SourceNote from './SourceNote.astro';
 interface Props {
   story: StoryDefinition;
   work?: string;
+  demo?: string;
   related?: { title: string; url: string }[];
   sources: { label: string; url: string }[];
 }
-const { story, work, related = [], sources } = Astro.props;
+const { story, work, demo, related = [], sources } = Astro.props;
 ---
 
 <footer class="story-ending">
@@ -15,6 +16,7 @@ const { story, work, related = [], sources } = Astro.props;
   <h2>{story.ending.title}</h2>
   <p>{story.ending.text}</p>
   <nav aria-label="Continue exploring">
+    {demo && <a href={demo}>Try the demo →</a>}
     {work && <a href={'/work/' + work + '/'}>Project case study ↗</a>}
     <a href="/writing/">Explore more writing →</a>
   </nav>

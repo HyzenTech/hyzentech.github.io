@@ -42,6 +42,7 @@ const rendered = entry ? await render(entry) : undefined;
       summary={entry.data.summary}
       story={entry.data.story.id}
       work={entry.data.work}
+      demo={entry.data.project?.demo}
       sources={entry.data.sources}
       related={(await publishedWriting())
         .filter((e) => e.id !== entry.id)

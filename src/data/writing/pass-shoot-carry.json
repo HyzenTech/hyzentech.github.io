@@ -1,0 +1,224 @@
+{
+  "source": {
+    "repository": "https://github.com/HyzenTech/pass-shoot-carry",
+    "commit": "32cb4786e854bd71ca07b933e454cc4115f84c86",
+    "files": [
+      "README.md",
+      "results/final.md",
+      "results/test.md",
+      "docs/moments.md"
+    ],
+    "data": "StatsBomb open data (events and 360 freeze frames)"
+  },
+  "units": "Q values and gaps are expected goals (xG) for the rest of the possession; MSE is against the observed xG return",
+  "moment": {
+    "source": "results/figures/final_moment_1.png ('Shoot instead?'): a final-third test moment drawn at random (seed 0), not in the hand-review pack or the demo",
+    "competition": "Euro 2024",
+    "minute": 65,
+    "ball": [106.7, 48.4],
+    "end": [116.8, 43.7],
+    "action": "pass",
+    "best": "shoot",
+    "gap": 0.028,
+    "q": {
+      "pass": 0.037,
+      "carry": 0.028,
+      "shoot": 0.064
+    },
+    "judged": {
+      "pass": true,
+      "carry": true,
+      "shoot": true
+    },
+    "players": [
+      {
+        "x": 94.5,
+        "y": 52.3,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 96.9,
+        "y": 44.8,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 104.1,
+        "y": 48.8,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 105.4,
+        "y": 40.0,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 105.5,
+        "y": 49.2,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 107.2,
+        "y": 47.1,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 107.2,
+        "y": 43.0,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 108.4,
+        "y": 50.9,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 108.6,
+        "y": 41.9,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 108.6,
+        "y": 35.7,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 108.9,
+        "y": 37.5,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 109.2,
+        "y": 40.9,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 109.5,
+        "y": 33.1,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 109.7,
+        "y": 31.6,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 117.3,
+        "y": 39.3,
+        "mate": false,
+        "keeper": true
+      }
+    ],
+    "camera": [
+      [96.7, 80.0],
+      [80.1, 24.2],
+      [104.5, 12.6],
+      [120.0, 31.5],
+      [120.0, 80.0],
+      [96.7, 80.0]
+    ]
+  },
+  "scale": {
+    "matches": 200,
+    "moments": 229151,
+    "test_moments": 35435,
+    "test_matches": 31
+  },
+  "support_final_third": [
+    {
+      "label": "Pass",
+      "value": 97.6
+    },
+    {
+      "label": "Carry",
+      "value": 64.2
+    },
+    {
+      "label": "Shoot",
+      "value": 19.1
+    },
+    {
+      "label": "All three",
+      "value": 10.4
+    }
+  ],
+  "test_mse_x1000": [
+    {
+      "label": "Constant",
+      "value": 4.314
+    },
+    {
+      "label": "Zone average",
+      "value": 4.033
+    },
+    {
+      "label": "XGBoost (BL3)",
+      "value": 3.822
+    },
+    {
+      "label": "FQE",
+      "value": 3.829
+    },
+    {
+      "label": "IQL",
+      "value": 3.982
+    }
+  ],
+  "fqe_vs_bl3": {
+    "diff": 7e-6,
+    "low": -2e-5,
+    "high": 3.5e-5
+  },
+  "review": [
+    {
+      "label": "Me = model",
+      "value": 52,
+      "ci": [39, 65]
+    },
+    {
+      "label": "Me = player",
+      "value": 42,
+      "ci": [29, 56]
+    },
+    {
+      "label": "Shoot or not: me = model",
+      "value": 72,
+      "ci": [58, 83]
+    },
+    {
+      "label": "Shoot or not: me = player",
+      "value": 64,
+      "ci": [50, 76]
+    }
+  ],
+  "verdicts": {
+    "sound_all": 97.8,
+    "sound_final_third": 92.8,
+    "shots_pass_instead": {
+      "IQL": 23,
+      "FQE": 16,
+      "BL3": 13
+    },
+    "shoot_judged_all": 4.7
+  },
+  "limits": [
+    "360 frames show only the camera view, about 30% of the pitch",
+    "one frozen frame per event: no movement",
+    "rewards inherit StatsBomb's xG",
+    "about 200 matches; the team-level check found nothing at this scale",
+    "the hand review is one person on 50 moments; intervals overlap"
+  ]
+}
