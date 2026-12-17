@@ -3,6 +3,47 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const html = (route) =>
   readFile(new URL('../dist/' + route + 'index.html', import.meta.url), 'utf8');
+test('Selected work, Work and Writing list the most recent post first', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const dates = {};
+  for (const kind of ['work', 'writing']) {
+    const dir = new URL('../src/content/' + kind + '/', import.meta.url);
+    for (const f of await readdir(dir)) {
+      const text = await readFile(new URL(f, dir), 'utf8');
+      dates[kind + '/' + f.replace(/\.mdx?$/, '')] =
+        text.match(/^date:\s*'?([\d-]+)/m)[1];
+    }
+  }
+  const order = (body, block, kind) =>
+    [
+      ...body.matchAll(
+        new RegExp(block + '[\\s\\S]*?href="/' + kind + '/([a-z0-9-]+)/"', 'g'),
+      ),
+    ].map((m) => kind + '/' + m[1]);
+  const newestFirst = (ids, label) => {
+    assert.ok(ids.length > 1, label);
+    for (let i = 1; i < ids.length; i++)
+      assert.ok(
+        dates[ids[i - 1]] >= dates[ids[i]],
+        label + ': ' + ids[i - 1] + ' before ' + ids[i],
+      );
+  };
+  const home = await html('');
+  const selected = order(home, 'class="feature-section', 'work');
+  newestFirst(selected, 'home selected work');
+  assert.equal(selected[0], 'work/opposition-scout');
+  newestFirst(order(home, 'class="writing-row', 'writing'), 'home writing');
+  const work = order(await html('work/'), 'class="work-row"', 'work');
+  newestFirst(work, 'work page');
+  assert.equal(
+    work.length,
+    Object.keys(dates).filter((k) => k.startsWith('work/')).length,
+  );
+  newestFirst(
+    order(await html('writing/'), 'class="writing-row', 'writing'),
+    'writing page',
+  );
+});
 test('Opposition Scout demo links open the copy built with the site', async () => {
   const { stat } = await import('node:fs/promises');
   for (const route of ['work/opposition-scout/', 'writing/opposition-scout/']) {

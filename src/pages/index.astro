@@ -11,8 +11,24 @@ const entry = (id: string) => work.find((e) => e.id === id)!;
 // Selected work: hand-written cards, shown newest project first (by each entry's date).
 const selected = [
   {
+    entry: entry('opposition-scout'),
+    eyebrow: 'New · Football analytics',
+    summary:
+      'Could a scouting report have prepared England for Spain? SQL answers to eight analyst questions, a search for similar moments and a small local language model, checked five ways. 16 of 17 patterns from Spain’s first six Euro 2024 matches held in the final.',
+    linkLabel: 'Explore the project',
+    id: 'opposition-scout',
+    image: {
+      src: '/previews/opposition-scout.svg',
+      alt: 'Spain’s 17 judged scouting patterns from the six matches before the Euro 2024 final: 16 held in the final; turnovers under pressure did not',
+      width: 380,
+      height: 480,
+    },
+    caption: 'The report, checked against the next matches →',
+    ariaLabel: 'Open the Opposition Scout case study',
+  },
+  {
     entry: entry('pass-shoot-carry'),
-    eyebrow: 'New · Football analytics research',
+    eyebrow: 'Football analytics research',
     summary:
       'Was passing, carrying or shooting the right call, given where everyone stood? Offline reinforcement learning on 229,151 real decisions puts a value in expected goals on each option, and stays silent when it has not seen enough similar moments.',
     linkLabel: 'Explore the project',
