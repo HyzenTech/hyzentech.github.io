@@ -18,7 +18,7 @@ const lines = (x: number, y: number, rows: string[], cls: string, gap = 24) =>
 
 // ------------------------------------------------------------------ persistent marks
 // Spain's seven Euro 2024 matches (six before the final, then the final), and the
-// players of one 360 frame from the semi-final.
+// players of one 360 frame from the quarter-final.
 
 function matchDots(id: string, m: boolean): MarkState[] {
   return matches.map((g, i) => {
@@ -286,8 +286,13 @@ function momentScene(m: boolean) {
       halfPitch(m) +
       near +
       query +
-      text(270, 60, `${moment.minute} Laporte`, 'v-small') +
-      text(270, 82, 'vs France', 'v-small') +
+      text(
+        270,
+        60,
+        `${moment.minute} ${moment.player.split(' ').slice(-1)[0]}`,
+        'v-small',
+      ) +
+      text(270, 82, moment.match.replace(/ \(.*$/, ''), 'v-small') +
       text(270, 120, 'Nearest 5,', 'v-small') +
       text(270, 140, 'tags shared:', 'v-small') +
       lines(
@@ -582,8 +587,8 @@ export function renderOppositionScout(id: string, m = false, p = false) {
 export function oppositionScoutOpening() {
   return svg(
     'opposition-scout-hero',
-    'Spain building from a goal kick, Euro 2024 semi-final',
-    'StatsBomb 360 freeze frame: Aymeric Laporte on the ball in Spain’s own half, teammates and opponents in the camera view, and the pass he played',
+    'Spain building from a goal kick, Euro 2024 quarter-final',
+    `StatsBomb 360 freeze frame: ${moment.player} on the ball in Spain’s own half under pressure, teammates and opponents in the camera view, and the pass he played`,
     halfPitch(false, 'hero') +
       (() => {
         const p = P(false),

@@ -398,7 +398,7 @@
       "title": "Scouting Spain before the final",
       "accent": "Did the report hold up?",
       "premise": "England had six of Spain's matches to study before the Euro 2024 final. A scouting tool built on open data writes the report an analyst could have read, then checks it against the final.",
-      "note": "Positions come from one StatsBomb 360 freeze frame of Spain's semi-final against France. Only players in the camera's view are known.",
+      "note": "Positions come from one StatsBomb 360 freeze frame of Spain's quarter-final against Germany. Only players in the camera's view are known.",
       "metrics": [
         {
           "value": "16 of 17",
@@ -435,7 +435,7 @@
         "id": "moment",
         "label": "Moments",
         "title": "Show me more like this.",
-        "caption": "Laporte plays it back to the keeper after a goal kick in the semi-final. The search finds the five most similar moments in Spain's other matches and counts the football tags they share."
+        "caption": "Carvajal, pressed near the touchline after a goal kick in the quarter-final, passes inside. The search finds the five most similar moments in Spain's other matches and counts the football tags they share."
       },
       {
         "id": "held",

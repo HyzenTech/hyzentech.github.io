@@ -11,7 +11,7 @@ test('Every Writing article has canonical chapters and a complete readable visua
     ['badi-analytics', 6, 36],
     ['thermal-classifier-audit', 8, 95],
     ['pass-shoot-carry', 7, 16],
-    ['opposition-scout', 6, 19],
+    ['opposition-scout', 6, 20],
   ]) {
     const body = await html('writing/' + slug + '/');
     const ids = [...body.matchAll(/data-writing-step="([^"]+)"/g)].map(
