@@ -3,6 +3,32 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const html = (route) =>
   readFile(new URL('../dist/' + route + 'index.html', import.meta.url), 'utf8');
+test('Opposition Scout demo links open the copy built with the site', async () => {
+  const { stat } = await import('node:fs/promises');
+  for (const route of ['work/opposition-scout/', 'writing/opposition-scout/']) {
+    const body = await html(route);
+    assert.ok(
+      !body.includes(
+        'href="https://hyzentech.github.io/demos/opposition-scout',
+      ),
+      route,
+    );
+    assert.ok(body.includes('href="/demos/opposition-scout/"'), route);
+  }
+  for (const page of [
+    'index',
+    'bayer-leverkusen',
+    'spain',
+    'england',
+    'spain-before-final',
+  ])
+    await stat(
+      new URL(
+        '../dist/demos/opposition-scout/' + page + '.html',
+        import.meta.url,
+      ),
+    );
+});
 test('Every Writing article has canonical chapters and a complete readable visual fallback', async () => {
   for (const [slug, count, marks] of [
     ['football-recruitment-intelligence-engine', 8, 303],

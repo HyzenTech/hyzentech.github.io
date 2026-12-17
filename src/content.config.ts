@@ -1,6 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// A full URL, or a path on this site such as /demos/x/ (works in the local preview and live).
+const link = z.union([z.string().url(), z.string().regex(/^\/(?!\/)\S*$/)]);
 const common = {
   title: z.string(),
   summary: z.string(),
@@ -19,7 +21,7 @@ const work = defineCollection({
     domains: z.array(z.string()),
     cover: z.string().optional(),
     github: z.string().url().optional(),
-    demo: z.string().url().optional(),
+    demo: link.optional(),
     paper: z.string().url().optional(),
     writing: z.string().optional(),
   }),
@@ -70,7 +72,7 @@ const writing = defineCollection({
     project: z
       .object({
         repository: z.string().url().optional(),
-        demo: z.string().url().optional(),
+        demo: link.optional(),
         paper: z.string().url().optional(),
       })
       .optional(),
