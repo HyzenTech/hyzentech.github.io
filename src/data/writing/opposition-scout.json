@@ -1,14 +1,15 @@
 {
   "source": {
     "repository": "https://github.com/HyzenTech/opposition-scout (not yet published)",
-    "commit": "47a81e8 (local; replace with the public commit at release)",
+    "commit": "8d11409 (local; replace with the public commit at release)",
     "files": [
       "results/final.md",
       "results/check4.md",
       "results/check4.json",
       "results/check5.md",
       "results/check1.md",
-      "results/check2.md"
+      "results/check2.md",
+      "results/check3.md"
     ],
     "report": "python -m scout.demo: spain-before-final.html (matches up to 2024-07-13)",
     "data": "StatsBomb open data (events and 360 freeze frames)"
@@ -602,6 +603,15 @@
         "vector": 0.521,
         "position": 0.492
       }
+    },
+    "review": {
+      "vector": 0.66,
+      "position": 0.5,
+      "diff": 0.16,
+      "lo": 0.027,
+      "hi": 0.293,
+      "queries": 30,
+      "reviewers": 1
     },
     "ask": {
       "templates": "33/40",

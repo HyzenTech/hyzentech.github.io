@@ -26,6 +26,8 @@ sources:
     url: https://github.com/HyzenTech/opposition-scout
   - label: Final results / results/final.md
     url: https://github.com/HyzenTech/opposition-scout/blob/main/results/final.md
+  - label: Blind review / results/check3.md
+    url: https://github.com/HyzenTech/opposition-scout/blob/main/results/check3.md
   - label: Hindsight check / results/check4.md
     url: https://github.com/HyzenTech/opposition-scout/blob/main/results/check4.md
   - label: Database and data checks / football-db
@@ -82,7 +84,7 @@ Here Carvajal is pressed near the touchline after a goal kick and passes inside.
 
 Each moment becomes 25 numbers in seven groups: where the ball is and goes, pressure, the shape of both teams in the 360 frame, goal angle, match context and the [Pass, shoot or carry](/work/pass-shoot-carry/) model's values. On 500 test queries, 52% of its top 10 results share all five football tags with the query, against 17% for a search on ball position alone.
 
-Pressure and play pattern are inputs, though, so most of that lead is by design. On the three tags the search isn't given (zone, action and outcome), it ties with ball position. A blind review of 30 queries, which I mark myself, is still to come.
+Pressure and play pattern are inputs, though, so most of that lead is by design. On the three tags the search isn't given (zone, action and outcome), it ties with ball position. So I ran a blind review: for 30 queries, the top five from each search, shuffled and unlabelled. I'd show players 66% of the moment search's results and 50% of ball position's (+0.16, 95% interval +0.03 to +0.29). I'm the only reviewer, and I built the tool, so this is a first check, not proof.
 
 </Technical>
 
