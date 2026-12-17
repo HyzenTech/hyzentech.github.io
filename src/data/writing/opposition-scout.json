@@ -1,7 +1,7 @@
 {
   "source": {
-    "repository": "https://github.com/HyzenTech/opposition-scout (not yet published)",
-    "commit": "8d11409 (local; replace with the public commit at release)",
+    "repository": "https://github.com/HyzenTech/opposition-scout",
+    "commit": "21d97c9",
     "files": [
       "results/final.md",
       "results/check4.md",
