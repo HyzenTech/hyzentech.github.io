@@ -1,0 +1,610 @@
+{
+  "source": {
+    "repository": "https://github.com/HyzenTech/opposition-scout (not yet published)",
+    "commit": "78335d9 (local; replace with the public commit at release)",
+    "files": [
+      "results/final.md",
+      "results/check4.md",
+      "results/check4.json",
+      "results/check5.md",
+      "results/check1.md",
+      "results/check2.md"
+    ],
+    "report": "python -m scout.demo: spain-before-final.html (matches up to 2024-07-13)",
+    "data": "StatsBomb open data (events and 360 freeze frames)"
+  },
+  "units": "Shares are fractions of the team's events; per-match numbers are counts per match; heights are yards from the team's own goal line. Ranges are 90% ranges of 4,000 resamples of the early matches.",
+  "spain_matches": [
+    {
+      "label": "15 Jun H Croatia 3-0",
+      "final": false
+    },
+    {
+      "label": "20 Jun H Italy 1-0",
+      "final": false
+    },
+    {
+      "label": "24 Jun A Albania 1-0",
+      "final": false
+    },
+    {
+      "label": "30 Jun H Georgia 4-1",
+      "final": false
+    },
+    {
+      "label": "5 Jul H Germany 2-1",
+      "final": false
+    },
+    {
+      "label": "9 Jul H France 2-1",
+      "final": false
+    },
+    {
+      "label": "14 Jul H England 2-1",
+      "final": true
+    }
+  ],
+  "report": [
+    {
+      "question": "Q3",
+      "label": "Shots per match",
+      "spain": "17.8",
+      "others": "12.6",
+      "n": 6,
+      "n_word": "matches",
+      "spain_value": 17.8,
+      "others_value": 12.6
+    },
+    {
+      "question": "Q4",
+      "label": "Height of ball wins, mean (from own goal line)",
+      "spain": "59 yd",
+      "others": "52 yd",
+      "n": 316,
+      "n_word": "events",
+      "spain_value": 59.0,
+      "others_value": 52.0
+    },
+    {
+      "question": "Q4",
+      "label": "Ball wins in the final third",
+      "spain": "32%",
+      "others": "24%",
+      "n": 316,
+      "n_word": "events",
+      "spain_value": 32.0,
+      "others_value": 24.0
+    },
+    {
+      "question": "Q1",
+      "label": "Goal kicks played long (35 yd or more)",
+      "spain": "51%",
+      "others": "49%",
+      "n": 45,
+      "n_word": "events",
+      "spain_value": 51.0,
+      "others_value": 49.0
+    },
+    {
+      "question": "Q2",
+      "label": "Turnovers under pressure",
+      "spain": "40%",
+      "others": "39%",
+      "n": 168,
+      "n_word": "events",
+      "spain_value": 40.0,
+      "others_value": 39.0
+    }
+  ],
+  "moment": {
+    "minute": "65'",
+    "player": "Aymeric Laporte",
+    "match": "vs France (H), 09 Jul 2024",
+    "note": "Pass, complete · from goal kick",
+    "ball": [27.2, 20.9],
+    "end": [11.8, 34.4],
+    "camera": [
+      [0.0, 80.0],
+      [0.0, 42.1],
+      [35.3, 0.0],
+      [46.9, 0.0],
+      [55.6, 5.0],
+      [42.1, 80.0],
+      [0.0, 80.0]
+    ],
+    "players": [
+      {
+        "x": 10.4,
+        "y": 36.4,
+        "mate": true,
+        "keeper": true
+      },
+      {
+        "x": 26.4,
+        "y": 49.2,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 27.6,
+        "y": 27.5,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 35.0,
+        "y": 65.5,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 35.1,
+        "y": 53.9,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 37.2,
+        "y": 33.2,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 37.8,
+        "y": 34.3,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 41.5,
+        "y": 6.8,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 45.4,
+        "y": 32.3,
+        "mate": true,
+        "keeper": false
+      },
+      {
+        "x": 45.9,
+        "y": 16.2,
+        "mate": false,
+        "keeper": false
+      },
+      {
+        "x": 46.8,
+        "y": 30.7,
+        "mate": false,
+        "keeper": false
+      }
+    ],
+    "nearest": [
+      {
+        "minute": "57'",
+        "player": "Robin Le Normand",
+        "match": "vs Italy (H), 20 Jun 2024",
+        "note": "Pass, complete · 5/5 tags shared",
+        "tags": 5,
+        "ball": [19.4, 24.6],
+        "end": [10.3, 48.2]
+      },
+      {
+        "minute": "62'",
+        "player": "Martín Zubimendi",
+        "match": "vs Albania (A), 24 Jun 2024",
+        "note": "Pass, complete · 4/5 tags shared",
+        "tags": 4,
+        "ball": [29.2, 28.5],
+        "end": [9.3, 37.1]
+      },
+      {
+        "minute": "49'",
+        "player": "Rodri",
+        "match": "vs Germany (H), 05 Jul 2024",
+        "note": "Carry · 3/5 tags shared",
+        "tags": 3,
+        "ball": [34.8, 20.0],
+        "end": [31.0, 23.7]
+      },
+      {
+        "minute": "45'",
+        "player": "Álex Grimaldo",
+        "match": "vs Albania (A), 24 Jun 2024",
+        "note": "Carry · 3/5 tags shared",
+        "tags": 3,
+        "ball": [28.9, 20.4],
+        "end": [44.3, 29.5]
+      },
+      {
+        "minute": "49'",
+        "player": "Rodri",
+        "match": "vs Germany (H), 05 Jul 2024",
+        "note": "Pass, complete · 5/5 tags shared",
+        "tags": 5,
+        "ball": [31.0, 23.7],
+        "end": [8.3, 41.8]
+      }
+    ]
+  },
+  "hindsight": {
+    "spain": {
+      "early": "matches 1 to 6",
+      "later": "the final",
+      "patterns": 23,
+      "judged": 17,
+      "held": 16,
+      "rows": [
+        {
+          "label": "Goal kicks reaching the final third",
+          "early": 0.4222222222222222,
+          "later": 0.16666666666666666,
+          "lo": 0.0,
+          "hi": 1.0,
+          "early_fmt": "42.2%",
+          "later_fmt": "16.7%",
+          "range_fmt": "0.0% to 100.0%",
+          "n_later": 6,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Goal kicks: how far they get",
+          "early": 63.90444444444445,
+          "later": 46.73333333333333,
+          "lo": 41.5,
+          "hi": 104.05,
+          "early_fmt": "63.9 yd",
+          "later_fmt": "46.7 yd",
+          "range_fmt": "41.5 yd to 104.0 yd",
+          "n_later": 6,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Keeper possessions reaching the final third",
+          "early": 0.2916666666666667,
+          "later": 0.0,
+          "lo": 0.0,
+          "hi": 1.0,
+          "early_fmt": "29.2%",
+          "later_fmt": "0.0%",
+          "range_fmt": "0.0% to 100.0%",
+          "n_later": 1,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Goal kicks played long",
+          "early": 0.5111111111111111,
+          "later": 0.16666666666666666,
+          "lo": 0.0,
+          "hi": 0.8,
+          "early_fmt": "51.1%",
+          "later_fmt": "16.7%",
+          "range_fmt": "0.0% to 80.0%",
+          "n_later": 6,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Goal kicks to their left",
+          "early": 0.4,
+          "later": 0.16666666666666666,
+          "lo": 0.0,
+          "hi": 0.6666666666666666,
+          "early_fmt": "40.0%",
+          "later_fmt": "16.7%",
+          "range_fmt": "0.0% to 66.7%",
+          "n_later": 6,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Goal kicks to their right",
+          "early": 0.2,
+          "later": 0.5,
+          "lo": 0.0,
+          "hi": 0.2727272727272727,
+          "early_fmt": "20.0%",
+          "later_fmt": "50.0%",
+          "range_fmt": "0.0% to 27.3%",
+          "n_later": 6,
+          "judged": false,
+          "held": null
+        },
+        {
+          "label": "Turnovers per match",
+          "early": 28.5,
+          "later": 29.0,
+          "lo": 11.0,
+          "hi": 41.0,
+          "early_fmt": "28.50",
+          "later_fmt": "29.00",
+          "range_fmt": "11.00 to 41.00",
+          "n_later": 29,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Turnovers followed by a shot against",
+          "early": 0.017543859649122806,
+          "later": 0.034482758620689655,
+          "lo": 0.0,
+          "hi": 0.18181818181818182,
+          "early_fmt": "1.8%",
+          "later_fmt": "3.4%",
+          "range_fmt": "0.0% to 18.2%",
+          "n_later": 29,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Turnovers won back within 10 s",
+          "early": 0.07602339181286549,
+          "later": 0.1724137931034483,
+          "lo": 0.0,
+          "hi": 0.18181818181818182,
+          "early_fmt": "7.6%",
+          "later_fmt": "17.2%",
+          "range_fmt": "0.0% to 18.2%",
+          "n_later": 29,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Turnovers under pressure",
+          "early": 0.40476190476190477,
+          "later": 0.5517241379310345,
+          "lo": 0.09090909090909091,
+          "hi": 0.5416666666666666,
+          "early_fmt": "40.5%",
+          "later_fmt": "55.2%",
+          "range_fmt": "9.1% to 54.2%",
+          "n_later": 29,
+          "judged": true,
+          "held": false
+        },
+        {
+          "label": "Turnovers in their own third",
+          "early": 0.15476190476190477,
+          "later": 0.1724137931034483,
+          "lo": 0.09090909090909091,
+          "hi": 0.21951219512195122,
+          "early_fmt": "15.5%",
+          "later_fmt": "17.2%",
+          "range_fmt": "9.1% to 22.0%",
+          "n_later": 29,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Turnovers in the final third",
+          "early": 0.4107142857142857,
+          "later": 0.4482758620689655,
+          "lo": 0.25,
+          "hi": 0.7272727272727273,
+          "early_fmt": "41.1%",
+          "later_fmt": "44.8%",
+          "range_fmt": "25.0% to 72.7%",
+          "n_later": 29,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Shots per match",
+          "early": 17.833333333333332,
+          "later": 16.0,
+          "lo": 6.0,
+          "hi": 35.0,
+          "early_fmt": "17.83",
+          "later_fmt": "16.00",
+          "range_fmt": "6.00 to 35.00",
+          "n_later": 16,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "xG per shot",
+          "early": 0.08199132869345795,
+          "later": 0.11198207025,
+          "lo": 0.059482039062500006,
+          "hi": 0.14247114445454542,
+          "early_fmt": "0.082",
+          "later_fmt": "0.112",
+          "range_fmt": "0.059 to 0.142",
+          "n_later": 16,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Shots from inside the box",
+          "early": 0.5607476635514018,
+          "later": 0.6875,
+          "lo": 0.3333333333333333,
+          "hi": 0.75,
+          "early_fmt": "56.1%",
+          "later_fmt": "68.8%",
+          "range_fmt": "33.3% to 75.0%",
+          "n_later": 16,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Shots set up by a pass",
+          "early": 0.35514018691588783,
+          "later": 0.4375,
+          "lo": 0.16666666666666666,
+          "hi": 0.625,
+          "early_fmt": "35.5%",
+          "later_fmt": "43.8%",
+          "range_fmt": "16.7% to 62.5%",
+          "n_later": 16,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Shots after a carry or dribble",
+          "early": 0.616822429906542,
+          "later": 0.5625,
+          "lo": 0.375,
+          "hi": 0.8333333333333334,
+          "early_fmt": "61.7%",
+          "later_fmt": "56.2%",
+          "range_fmt": "37.5% to 83.3%",
+          "n_later": 16,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Ball wins per match",
+          "early": 52.666666666666664,
+          "later": 42.0,
+          "lo": 42.0,
+          "hi": 68.0,
+          "early_fmt": "52.67",
+          "later_fmt": "42.00",
+          "range_fmt": "42.00 to 68.00",
+          "n_later": 42,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Height of ball wins",
+          "early": 58.57974683544304,
+          "later": 58.349999999999994,
+          "lo": 50.05294117647058,
+          "hi": 71.40377358490566,
+          "early_fmt": "58.6 yd",
+          "later_fmt": "58.3 yd",
+          "range_fmt": "50.1 yd to 71.4 yd",
+          "n_later": 42,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Ball wins in the final third",
+          "early": 0.3227848101265823,
+          "later": 0.3333333333333333,
+          "lo": 0.16666666666666666,
+          "hi": 0.4716981132075472,
+          "early_fmt": "32.3%",
+          "later_fmt": "33.3%",
+          "range_fmt": "16.7% to 47.2%",
+          "n_later": 42,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Under pressure: pass",
+          "early": 0.48034934497816595,
+          "later": 0.5107913669064749,
+          "lo": 0.40860215053763443,
+          "hi": 0.5440414507772021,
+          "early_fmt": "48.0%",
+          "later_fmt": "51.1%",
+          "range_fmt": "40.9% to 54.4%",
+          "n_later": 139,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Under pressure: carry",
+          "early": 0.47489082969432317,
+          "later": 0.460431654676259,
+          "lo": 0.43523316062176165,
+          "hi": 0.5376344086021505,
+          "early_fmt": "47.5%",
+          "later_fmt": "46.0%",
+          "range_fmt": "43.5% to 53.8%",
+          "n_later": 139,
+          "judged": true,
+          "held": true
+        },
+        {
+          "label": "Under pressure: another option rated higher",
+          "early": 0.07205240174672489,
+          "later": 0.05755395683453238,
+          "lo": 0.025906735751295335,
+          "hi": 0.10752688172043011,
+          "early_fmt": "7.2%",
+          "later_fmt": "5.8%",
+          "range_fmt": "2.6% to 10.8%",
+          "n_later": 139,
+          "judged": true,
+          "held": true
+        }
+      ]
+    },
+    "leverkusen": {
+      "early": "matchdays 1 to 24",
+      "later": "matchdays 25 to 34",
+      "patterns": 23,
+      "judged": 23,
+      "held": 20,
+      "not_held": [
+        {
+          "label": "Turnovers under pressure",
+          "early": 0.3988995873452545,
+          "later": 0.34686346863468637,
+          "lo": 0.3503390528185797,
+          "hi": 0.4523848555815769,
+          "early_fmt": "39.9%",
+          "later_fmt": "34.7%",
+          "range_fmt": "35.0% to 45.2%",
+          "n_later": 271,
+          "judged": true,
+          "held": false
+        },
+        {
+          "label": "Under pressure: pass",
+          "early": 0.5432950191570881,
+          "later": 0.488272921108742,
+          "lo": 0.49510747006852374,
+          "hi": 0.5849179426018158,
+          "early_fmt": "54.3%",
+          "later_fmt": "48.8%",
+          "range_fmt": "49.5% to 58.5%",
+          "n_later": 938,
+          "judged": true,
+          "held": false
+        },
+        {
+          "label": "Under pressure: carry",
+          "early": 0.4309067688378033,
+          "later": 0.48081023454157784,
+          "lo": 0.3922160674848847,
+          "hi": 0.47794208201892735,
+          "early_fmt": "43.1%",
+          "later_fmt": "48.1%",
+          "range_fmt": "39.2% to 47.8%",
+          "n_later": 938,
+          "judged": true,
+          "held": false
+        }
+      ]
+    }
+  },
+  "checks": {
+    "numbers_rows": 4513,
+    "numbers_result": "all equal",
+    "similar": {
+      "vector": 0.518,
+      "position": 0.169,
+      "random": 0.038,
+      "untold_tags": {
+        "vector": 0.521,
+        "position": 0.492
+      }
+    },
+    "ask": {
+      "templates": "33/40",
+      "templates_pct": 82,
+      "refusals": "18/20",
+      "refusals_pct": 90,
+      "unchecked": 0,
+      "target_pct": 90
+    }
+  }
+}

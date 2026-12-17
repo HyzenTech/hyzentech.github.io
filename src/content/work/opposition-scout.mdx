@@ -1,0 +1,106 @@
+---
+title: 'Opposition Scout'
+summary: 'A pre-match scouting tool on StatsBomb open data: SQL-backed answers to eight analyst questions, similar-moment search and a small local language model on a short leash, with five checks, including whether the report held in later matches.'
+date: 2026-12-17
+year: 2026
+status: 'Completed'
+role: 'Independent project: SQL, retrieval, evaluation, LLM guardrails, report, app and demo'
+stack: [Python, DuckDB, SQL, pandas, NumPy, Ollama, pytest]
+domains: [Football Analytics, Data, AI]
+tags: [Scouting, Similarity search, LLM guardrails, StatsBomb 360, Evaluation]
+featured: false
+github: https://github.com/HyzenTech/opposition-scout
+demo: https://hyzentech.github.io/demos/opposition-scout/
+writing: opposition-scout
+---
+
+import Technical from '../../components/Technical.astro';
+
+## What is this?
+
+An opposition analyst has a few days to tell coaches how the next opponent plays. Opposition Scout answers the questions they ask every week from event data: how the opponent builds up, where they lose the ball, where their chances come from. Every answer has a number next to all other teams, a pitch picture and example moments to find in video.
+
+Click any moment to see the five most similar moments from the opponent's other matches, or type a question in plain words. The answers also come as a report that prints on two pages.
+
+It doesn't tell coaches how to beat the opponent or predict results. It describes what the data shows and how sure it is.
+
+[Try the demo](/demos/opposition-scout/): Bayer Leverkusen 2023/24, Spain and England at Euro 2024, and the Spain report England could have read before the final.
+
+## My role
+
+I built it alone on my [football-db](https://github.com/HyzenTech/football-db) database and the [Pass, shoot or carry](/work/pass-shoot-carry/) model:
+
+- the SQL behind every number, and a second implementation to check it;
+- the moment vector and its search;
+- the report, the local app and the static demo;
+- the plain-words layer and its guardrails;
+- the five checks.
+
+## The data
+
+StatsBomb open data: Euro 2020, the 2022 World Cup, Euro 2024 and Bayer Leverkusen's 2023/24 Bundesliga season, 200 matches with events and 360 freeze frames. Open data has only Leverkusen's side of that season, so in a Leverkusen report "all other teams" means their 17 opponents.
+
+## The eight questions
+
+|     | Question                                            |
+| --- | --------------------------------------------------- |
+| Q1  | How do they build up from the back?                 |
+| Q2  | Where do they lose the ball, and under pressure?    |
+| Q3  | Where do their chances come from?                   |
+| Q4  | Where and how high do they win the ball?            |
+| Q5  | Who runs their attack?                              |
+| Q6  | What do they choose under pressure, and is it good? |
+| Q7  | Show me moments like this one                       |
+| Q8  | How do they change when losing?                     |
+
+## Five checks
+
+Each check had a pass line set before it ran.
+
+| #   | Check                                  | Result                                                                       |
+| --- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| 1   | Are the numbers right?                 | 4,513 SQL rows equal a pandas rebuild from the raw JSON                      |
+| 2   | Are similar moments similar?           | Precision@10 on five tags: 0.518 vs 0.169 for ball position (caveat below)   |
+| 3   | Would an analyst show them to players? | Blind review pack built; not scored yet                                      |
+| 4   | Do patterns hold later?                | Spain 16 of 17 in the final; Leverkusen 20 of 23 over the last 10 matchdays  |
+| 5   | Does the plain-words box behave?       | Right question 82% (target 90%), refusals 90%, 0 numbers not from the tables |
+
+<Technical title="The check 2 caveat">
+  Pressure and play pattern are inputs of the moment vector, so most of its lead
+  on all five tags is by design. On the three tags it isn't given (zone, action,
+  outcome), it ties with ball position: +0.029 [+0.001, +0.056] within a
+  competition and −0.018 [−0.044, +0.009] within one opponent's matches. It
+  finds the same action and outcome more often, the same zone less often.
+</Technical>
+
+<Technical title="The hindsight rule">
+  Fixed before running: a pattern held if the later value lies in the 90% range
+  of 4,000 resamples of the earlier matches. Fewer than 15 later events: too few
+  to judge. Spain's one miss and Leverkusen's three were all about pressure;
+  they are flagged "unstable" in the reports.
+</Technical>
+
+## The plain-words box
+
+Qwen2.5-1.5B-Instruct runs locally with Ollama. It only picks which of the eight questions was asked, in a fixed JSON schema checked field by field. Team, competition, pitch third, pressure and score state come from word rules, not the model.
+
+Set pieces, injuries, transfers, predictions, game plans and competitions outside the data are refused before the model is asked. The model may reword the answer's numbers, but its text is kept only if every number in it is from the table. Otherwise a fixed template is used.
+
+Check 5 ran once on 60 questions I wrote: 82% of the 40 answerable questions went to the right template, short of the 90% target. Fixes made afterwards were measured on new questions only, and the check 5 score stands.
+
+## Limitations
+
+- Open data is old and narrow: three tournaments and one club season. National teams play 3 to 7 matches a tournament, so many numbers rest on small samples. Every number shows its n.
+- The 360 frames show only the camera's view: no off-ball runs.
+- Set pieces are left out on purpose; they need their own questions.
+- Check 3, the blind review, isn't scored yet, so I make no claim that an analyst prefers the moment search.
+
+## What I learned
+
+The test that mattered was the one a club would ask: did the report's patterns hold in the next match? Building that check before writing the report changed the report itself. It now shows "held" or "unstable" next to each number.
+
+## Code and data
+
+[Repository: opposition-scout](https://github.com/HyzenTech/opposition-scout): code, SQL, tests, the five checks and the local app (`python -m scout.app`).
+
+Data: [StatsBomb open data](https://github.com/statsbomb/open-data). No raw data or per-moment tables are published.

@@ -1,0 +1,133 @@
+---
+title: 'Could a scouting report have prepared England for Spain?'
+summary: 'I built a pre-match scouting tool on StatsBomb open data, wrote the report England could have read before the Euro 2024 final, then checked it against what Spain did in the final.'
+date: 2026-12-17
+category: 'Football Analytics'
+tags: [Scouting, SQL, Similarity search, LLM guardrails, StatsBomb 360]
+featured: false
+draft: false
+work: opposition-scout
+status: Published
+authors: [Muhammad Hafiz]
+cover: /previews/opposition-scout.svg
+story:
+  type: scrolly
+  id: opposition-scout
+  estimatedReadTime: 6
+  chapters:
+    - final
+    - report
+    - moment
+    - held
+    - season
+    - ask
+sources:
+  - label: Project repository / opposition-scout
+    url: https://github.com/HyzenTech/opposition-scout
+  - label: Final results / results/final.md
+    url: https://github.com/HyzenTech/opposition-scout/blob/main/results/final.md
+  - label: Hindsight check / results/check4.md
+    url: https://github.com/HyzenTech/opposition-scout/blob/main/results/check4.md
+  - label: Database and data checks / football-db
+    url: https://github.com/HyzenTech/football-db
+  - label: Decision values / Pass, shoot or carry
+    url: /work/pass-shoot-carry/
+  - label: Data / StatsBomb open data
+    url: https://github.com/statsbomb/open-data
+  - label: Try it / the scouting demo
+    url: /demos/opposition-scout/
+project:
+  repository: https://github.com/HyzenTech/opposition-scout
+  demo: https://hyzentech.github.io/demos/opposition-scout/
+---
+
+import Step from '../../components/writing/ArticleStep.astro';
+import Technical from '../../components/writing/TechnicalDetail.astro';
+
+<Step story="opposition-scout" id="final">
+
+On 14 July 2024 England played Spain in the Euro 2024 final. Before it, England's analysts had **six Spain matches** to study and a few days to tell the coaches what to expect.
+
+I wanted to know whether a tool built only on open data could write that report, and whether the report would have been right.
+
+<Technical title="The data">
+
+StatsBomb open data has every Euro 2024 match with events and 360 freeze frames, plus Euro 2020, the 2022 World Cup and Bayer Leverkusen's 2023/24 Bundesliga season: 200 matches in all. The tool reads them from a DuckDB database, opened read-only.
+
+</Technical>
+
+</Step>
+
+<Step story="opposition-scout" id="report">
+
+The report answers seven questions an analyst asks every week: how they build up, where they lose the ball, where their chances come from, where they win it back, who runs their attack, what they choose under pressure, and how they change when losing.
+
+Every answer is a number from SQL **next to the same number for all other teams**, with its sample size. Before the final, Spain took 17.8 shots a match against 12.6 for the other teams. They also won the ball higher up the pitch: 59 yards from their own goal against 52.
+
+<Technical title="Are the numbers right?">
+
+Every table behind the report is rebuilt a second way, in pandas straight from the raw StatsBomb files, with no shared code. All 4,513 rows match. Numbers resting on fewer than 15 events or 3 matches are greyed as low sample.
+
+</Technical>
+
+</Step>
+
+<Step story="opposition-scout" id="moment">
+
+Numbers don't help a player see what's coming, but clips do. So every example moment in the report can show **its five most similar moments** from the opponent's other matches, so the analyst can find the clips in their own video.
+
+Here Laporte plays the ball back to his keeper after a goal kick. Two of the five nearest moments are almost the same pass back. Two are carries, and the search says so: they share only 3 of the 5 tags.
+
+<Technical title="How similar is similar?">
+
+Each moment becomes 25 numbers in seven groups: where the ball is and goes, pressure, the shape of both teams in the 360 frame, goal angle, match context and the [Pass, shoot or carry](/work/pass-shoot-carry/) model's values. On 500 test queries, 52% of its top 10 results share all five football tags with the query, against 17% for a search on ball position alone.
+
+Pressure and play pattern are inputs, though, so most of that lead is by design. On the three tags the search isn't given (zone, action and outcome), it ties with ball position. A blind review of 30 queries, which I mark myself, is still to come.
+
+</Technical>
+
+</Step>
+
+<Step story="opposition-scout" id="held">
+
+Then the test that matters. I built Spain's report from the six matches before the final and compared every pattern with what Spain did in it.
+
+**16 of 17 judged patterns held.** One didn't: 55% of Spain's turnovers in the final came under pressure, against 40% before.
+
+<Technical title="What counts as held">
+
+The rule was fixed before the test ran. Resample the six earlier matches 4,000 times, one match at a time, and take the middle 90% of results. If the final's value falls inside that range, the pattern held. Six build-up patterns had too few goal kicks in one match to judge.
+
+One match makes for a wide range, so "held" here means "the final looked like more of the same", not "the report predicted the final".
+
+</Technical>
+
+</Step>
+
+<Step story="opposition-scout" id="season">
+
+One final is a single match, so I ran the same test on a club season: Leverkusen's report from matchdays 1 to 24, checked against matchdays 25 to 34.
+
+**20 of 23 patterns held.** The three that didn't were all about pressure: how often they lost the ball under it, and whether they passed or carried when pressed. The report marks those numbers "unstable".
+
+<Technical title="Why pressure moves">
+
+A likely reason, not tested here: how often a team is pressed depends on the opponent as much as on the team. The patterns that held included goal-kick length, shot locations and where they win the ball.
+
+</Technical>
+
+</Step>
+
+<Step story="opposition-scout" id="ask">
+
+Analysts don't always want to click through a list. So the tool also takes typed questions, like "where do Leverkusen lose the ball under pressure?", using a **small language model that runs locally**.
+
+The model only picks which of the eight questions was asked, and every number still comes from SQL. On 60 questions I wrote by hand, it picked the right question **82%** of the time, short of the 90% I had set, and refused 90% of the questions it should refuse. No number on the page came from anywhere but the tables.
+
+<Technical title="The guardrails">
+
+The model is Qwen2.5-1.5B-Instruct, run with Ollama at temperature 0 and forced into a JSON schema. Some questions are refused by rule before the model is asked: set pieces, injuries, transfers, predictions, game plans, and competitions outside the data. The model may reword two or three sentences from the table. Its text is kept only if every number in it is from the table and every comparison points the right way; otherwise a fixed template is used. The page always shows which question was matched.
+
+</Technical>
+
+</Step>

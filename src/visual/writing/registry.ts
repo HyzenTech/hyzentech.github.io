@@ -13,6 +13,11 @@ import {
   passShootCarryState,
   passShootCarryOpening,
 } from './pass-shoot-carry';
+import {
+  renderOppositionScout,
+  oppositionScoutState,
+  oppositionScoutOpening,
+} from './opposition-scout';
 import { scenes as recruitmentChapters } from '../../data/scrolly/recruitment-story';
 import type { StoryDefinition } from './types';
 export const storyRegistry: Record<string, StoryDefinition> = {
@@ -50,6 +55,13 @@ export const storyRegistry: Record<string, StoryDefinition> = {
     render: renderPassShootCarry,
     state: passShootCarryState,
     opening: passShootCarryOpening,
+  },
+  'opposition-scout': {
+    ...configs['opposition-scout'],
+    id: 'opposition-scout',
+    render: renderOppositionScout,
+    state: oppositionScoutState,
+    opening: oppositionScoutOpening,
   },
 };
 export function storyFor(id: string) {

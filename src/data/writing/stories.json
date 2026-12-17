@@ -389,5 +389,72 @@
         "caption": "How often the model finds a judged option worth at least 0.01 xG more than what the player did."
       }
     ]
+  },
+  "opposition-scout": {
+    "theme": "football",
+    "preview": "held",
+    "hero": {
+      "eyebrow": "Football Analytics / Scouting 2026",
+      "title": "Scouting Spain before the final",
+      "accent": "Did the report hold up?",
+      "premise": "England had six of Spain's matches to study before the Euro 2024 final. A scouting tool built on open data writes the report an analyst could have read, then checks it against the final.",
+      "note": "Positions come from one StatsBomb 360 freeze frame of Spain's semi-final against France. Only players in the camera's view are known.",
+      "metrics": [
+        {
+          "value": "16 of 17",
+          "label": "judged Spain patterns held in the final"
+        },
+        {
+          "value": "4,513",
+          "label": "SQL rows checked against a second implementation"
+        },
+        {
+          "value": "0",
+          "label": "numbers on the page that aren't in the tables"
+        }
+      ]
+    },
+    "ending": {
+      "title": "Mostly, the report held.",
+      "text": "Patterns from six matches mostly showed up again in the final, and a Bundesliga season says the same over ten matchdays. The misses were all about pressure, which likely depends on the opponent as much as on the team. The report can't tell coaches how to win; it tells them what to expect and how sure to be. Try it: pick Leverkusen, Spain or England, and click any moment for its five nearest."
+    },
+    "scenes": [
+      {
+        "id": "final",
+        "label": "The final",
+        "title": "Six matches to study.",
+        "caption": "Spain's seven Euro 2024 matches, score from Spain's side. Before the final, England's analysts could watch six."
+      },
+      {
+        "id": "report",
+        "label": "The report",
+        "title": "Seven questions, numbers with context.",
+        "caption": "Five of the report's numbers for Spain from the six matches before the final, each next to all other Euro 2024 teams."
+      },
+      {
+        "id": "moment",
+        "label": "Moments",
+        "title": "Show me more like this.",
+        "caption": "Laporte plays it back to the keeper after a goal kick in the semi-final. The search finds the five most similar moments in Spain's other matches and counts the football tags they share."
+      },
+      {
+        "id": "held",
+        "label": "Hindsight",
+        "title": "Did the final look like the report?",
+        "caption": "Each judged pattern: the 90% range of 4,000 resamples of the six earlier matches, and the final's value against it."
+      },
+      {
+        "id": "season",
+        "label": "A season",
+        "title": "Twenty-four matchdays, then ten.",
+        "caption": "The same test on Leverkusen's unbeaten Bundesliga season, and the three patterns that didn't hold."
+      },
+      {
+        "id": "ask",
+        "label": "Plain words",
+        "title": "A small model on a short leash.",
+        "caption": "A local language model reads a typed question and picks one of the eight questions. Scored once on 60 questions written by hand."
+      }
+    ]
   }
 }
